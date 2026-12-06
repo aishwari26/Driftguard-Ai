@@ -1,0 +1,59 @@
+services:
+  mlflow:
+    build: .
+    container_name: driftguard-mlflow
+    restart: unless-stopped
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+    ports:
+      - "5000:5000"
+    environment:
+      - MLFLOW_SERVER_ALLOWED_HOSTS=*
+    volumes:
+      - mlflow-data:/mlflow
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  driftguard-app:
+    build: .
+    container_name: driftguard-app
+    restart: unless-stopped
+    command: streamlit run app.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - APP_DB_PATH=/app/app_state/driftguard.db
+    volumes:
+      - app-data:/app/app_state
+      - ./data:/app/data
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+  driftguard-api:
+    build: .
+    container_name: driftguard-api
+    restart: unless-stopped
+    command: uvicorn api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - APP_DB_PATH=/app/app_state/driftguard.db
+    volumes:
+      - app-data:/app/app_state
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+volumes:
+  mlflow-data:
+  app-data:
