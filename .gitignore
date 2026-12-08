@@ -1,14 +1,19 @@
+# Python & Environments
 .venv/
 venv/
 __pycache__/
 *.pyc
 .DS_Store
+.env
+
+# Local MLflow & Runtime State
 app_state/
 mlruns/
+mlartifacts/
 mlflow.db
-data/*.csv
-*.pkl
-*.joblib
-.env
+
+# Data & Saved Models
 data/
 *.parquet
+*.pkl
+*.joblib
