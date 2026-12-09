@@ -699,7 +699,7 @@ with tab3:
         """# Example: Integrating any external Python ML service with DriftGuard API
 import requests
 
-DRIFTGUARD_URL = "https://driftguard-api.onrender.com"
+DRIFTGUARD_URL = "https://driftguard-api-3j4s.onrender.com"
 
 # 1. Register baseline validation errors once after training (no model weights or raw data sent)
 requests.post(f"{DRIFTGUARD_URL}/register", json={
