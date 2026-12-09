@@ -699,16 +699,29 @@ with tab3:
         """# Example: Integrating any external Python ML service with DriftGuard API
 import requests
 
-DRIFTGUARD_URL = "http://localhost:8000"
+DRIFTGUARD_URL = "https://driftguard-api.onrender.com"
 
-# 1. Stream live prediction errors (no raw customer data or model weights sent)
+# 1. Register baseline validation errors once after training (no model weights or raw data sent)
+requests.post(f"{DRIFTGUARD_URL}/register", json={
+    "project_id": "fraud-detector-prod",
+    "model_version": "v1.0",
+    "baseline_scores": [0.02, 0.03, 0.02, 0.04, 0.03, 0.02, 0.03, 0.04, 0.02, 0.03]
+})
+
+# 2. Stream live prediction errors in production
 resp = requests.post(f"{DRIFTGUARD_URL}/monitor", json={
     "project_id": "fraud-detector-prod",
-    "errors": [0.03, 0.04, 0.72, 0.81, 0.79]
+    "scores": [0.03, 0.04, 0.72, 0.81, 0.79]
 }).json()
 
 if resp["drift_detected"]:
     print("🚨 Concept drift detected! Triggering automated retraining pipeline...")
+    # 3. After retraining your model locally, promote the new version:
+    requests.post(f"{DRIFTGUARD_URL}/renew", json={
+        "project_id": "fraud-detector-prod",
+        "new_model_version": "v2.0",
+        "new_baseline_scores": [0.02, 0.03, 0.02, 0.03, 0.02, 0.03, 0.02, 0.03, 0.02, 0.03]
+    })
 """,
         language="python",
     )
