@@ -185,7 +185,9 @@ streamlit run app.py
 * **Cloud Hosting:** `Render`
 
 ---
+---
 
-## 📄 License
+## 👩‍💻 Author
 
-Distributed under the MIT License. See `LICENSE` for more information.
+**Aishwari Bambale**  
+* GitHub: [@aishwari26](https://github.com/aishwari26)
