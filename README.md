@@ -2,12 +2,11 @@
 
 **Autonomous Concept Drift Detection & Self-Healing MLOps Platform**
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?logo=fastapi&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?logo=streamlit&logoColor=white)
-![MLflow](https://img.shields.io/badge/MLflow-Lifecycle%20Tracking-0194E2?logo=mlflow&logoColor=white)
-![Render](https://img.shields.io/badge/Cloud-Render-46E3B7?logo=render&logoColor=black)
-
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688?logo=fastapi&logoColor=white)](https://driftguard-api-3j4s.onrender.com/docs)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?logo=streamlit&logoColor=white)](https://driftguard-ai-9xt6.onrender.com/)
+[![MLflow](https://img.shields.io/badge/MLflow-Lifecycle%20Tracking-0194E2?logo=mlflow&logoColor=white)](https://mlflow.org/)
+[![Render](https://img.shields.io/badge/Cloud-Render-46E3B7?logo=render&logoColor=black)](https://render.com/)
 ---
 
 ## 📖 Introduction
